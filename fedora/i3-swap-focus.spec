@@ -30,6 +30,9 @@ to open next available empty workspace.
 %set_build_flags
 %make_build -f fedora/Makefile build PYTHON=%{python3}
 
+%check
+make -f fedora/Makefile check PYTHON=%{python3}
+
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir} PYTHON=%{python3}
 # single-binary compiled package: own everything the build installed
@@ -40,5 +43,5 @@ to open next available empty workspace.
 %files -f i3-swap-focus.files
 
 %changelog
-* Fri Nov 20 2026 Joseph Moon <joemoonmeta@meta.com> - 0.4.6-1
+* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 0.4.6-1
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
